@@ -3,6 +3,9 @@ namespace QLSVien
 {
     partial class Form1
     {
+        /// <summary>
+        /// Required designer variable.
+        /// </summary>
         private System.ComponentModel.IContainer components = null;
 
         private System.Windows.Forms.Label lblTieuDe;
@@ -21,6 +24,9 @@ namespace QLSVien
 
         private System.Windows.Forms.DataGridView dgvSinhVien;
 
+        /// <summary>
+        /// Clean up any resources being used.
+        /// </summary>
         protected override void Dispose(bool disposing)
         {
             if (disposing && (components != null))
@@ -31,6 +37,11 @@ namespace QLSVien
             base.Dispose(disposing);
         }
 
+        #region Windows Form Designer generated code
+
+        /// <summary>
+        /// Required method for Designer support.
+        /// </summary>
         private void InitializeComponent()
         {
             lblTieuDe = new System.Windows.Forms.Label();
@@ -53,101 +64,113 @@ namespace QLSVien
             SuspendLayout();
 
             // lblTieuDe
-            lblTieuDe.AutoSize = false;
-            lblTieuDe.Font = new System.Drawing.Font("Arial", 17F, System.Drawing.FontStyle.Bold);
-            lblTieuDe.Location = new System.Drawing.Point(30, 25);
-            lblTieuDe.Name = "lblTieuDe";
-            lblTieuDe.Size = new System.Drawing.Size(740, 40);
+            lblTieuDe.Font = new System.Drawing.Font("Arial", 18F, System.Drawing.FontStyle.Bold);
+            lblTieuDe.Location = new System.Drawing.Point(25, 25);
+            lblTieuDe.Size = new System.Drawing.Size(875, 45);
             lblTieuDe.Text = "QUẢN LÝ SINH VIÊN - EF CORE (CRUD ĐẦY ĐỦ)";
             lblTieuDe.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
 
             // lblHoTen
-            lblHoTen.Location = new System.Drawing.Point(45, 100);
-            lblHoTen.Name = "lblHoTen";
-            lblHoTen.Size = new System.Drawing.Size(60, 30);
+            lblHoTen.AutoSize = true;
+            lblHoTen.Location = new System.Drawing.Point(40, 105);
+            lblHoTen.Size = new System.Drawing.Size(55, 20);
             lblHoTen.Text = "Họ tên:";
-            lblHoTen.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
 
             // txtHoTen
             txtHoTen.Location = new System.Drawing.Point(110, 100);
-            txtHoTen.Name = "txtHoTen";
-            txtHoTen.Size = new System.Drawing.Size(220, 27);
+            txtHoTen.Size = new System.Drawing.Size(230, 26);
+            txtHoTen.Font = new System.Drawing.Font("Arial", 11F);
 
             // lblDiem
-            lblDiem.Location = new System.Drawing.Point(390, 100);
-            lblDiem.Name = "lblDiem";
-            lblDiem.Size = new System.Drawing.Size(50, 30);
+            lblDiem.AutoSize = true;
+            lblDiem.Location = new System.Drawing.Point(405, 105);
+            lblDiem.Size = new System.Drawing.Size(42, 20);
             lblDiem.Text = "Điểm:";
-            lblDiem.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
 
             // txtDiem
-            txtDiem.Location = new System.Drawing.Point(450, 100);
-            txtDiem.Name = "txtDiem";
-            txtDiem.Size = new System.Drawing.Size(130, 27);
+            txtDiem.Location = new System.Drawing.Point(465, 100);
+            txtDiem.Size = new System.Drawing.Size(150, 26);
+            txtDiem.Font = new System.Drawing.Font("Arial", 11F);
 
             // btnThem
-            btnThem.Location = new System.Drawing.Point(45, 155);
-            btnThem.Name = "btnThem";
-            btnThem.Size = new System.Drawing.Size(110, 40);
+            btnThem.Location = new System.Drawing.Point(40, 155);
+            btnThem.Size = new System.Drawing.Size(115, 38);
             btnThem.Text = "Thêm";
             btnThem.UseVisualStyleBackColor = true;
 
             // btnSua
-            btnSua.Location = new System.Drawing.Point(170, 155);
-            btnSua.Name = "btnSua";
-            btnSua.Size = new System.Drawing.Size(110, 40);
+            btnSua.Location = new System.Drawing.Point(175, 155);
+            btnSua.Size = new System.Drawing.Size(115, 38);
             btnSua.Text = "Sửa";
             btnSua.UseVisualStyleBackColor = true;
 
             // btnXoa
-            btnXoa.Location = new System.Drawing.Point(295, 155);
-            btnXoa.Name = "btnXoa";
-            btnXoa.Size = new System.Drawing.Size(110, 40);
+            btnXoa.Location = new System.Drawing.Point(310, 155);
+            btnXoa.Size = new System.Drawing.Size(115, 38);
             btnXoa.Text = "Xóa";
             btnXoa.UseVisualStyleBackColor = true;
 
             // btnTaiLai
-            btnTaiLai.Location = new System.Drawing.Point(420, 155);
-            btnTaiLai.Name = "btnTaiLai";
-            btnTaiLai.Size = new System.Drawing.Size(145, 40);
+            btnTaiLai.Location = new System.Drawing.Point(445, 155);
+            btnTaiLai.Size = new System.Drawing.Size(155, 38);
             btnTaiLai.Text = "Tải lại danh sách";
             btnTaiLai.UseVisualStyleBackColor = true;
 
             // btnLocDat
-            btnLocDat.Location = new System.Drawing.Point(580, 155);
-            btnLocDat.Name = "btnLocDat";
-            btnLocDat.Size = new System.Drawing.Size(155, 40);
+            btnLocDat.Location = new System.Drawing.Point(620, 155);
+            btnLocDat.Size = new System.Drawing.Size(175, 38);
             btnLocDat.Text = "Lọc SV đạt (>=5)";
             btnLocDat.UseVisualStyleBackColor = true;
 
             // dgvSinhVien
-            dgvSinhVien.Location = new System.Drawing.Point(45, 220);
-            dgvSinhVien.Name = "dgvSinhVien";
-            dgvSinhVien.Size = new System.Drawing.Size(690, 220);
+            dgvSinhVien.Location = new System.Drawing.Point(40, 215);
+            dgvSinhVien.Size = new System.Drawing.Size(847, 260);
+            dgvSinhVien.BackgroundColor = System.Drawing.Color.DarkGray;
+            dgvSinhVien.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            dgvSinhVien.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
+            dgvSinhVien.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
+            dgvSinhVien.MultiSelect = false;
             dgvSinhVien.ReadOnly = true;
             dgvSinhVien.AllowUserToAddRows = false;
             dgvSinhVien.AllowUserToDeleteRows = false;
-            dgvSinhVien.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            dgvSinhVien.MultiSelect = false;
-            dgvSinhVien.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             dgvSinhVien.RowHeadersVisible = false;
+            dgvSinhVien.AutoGenerateColumns = false;
+
+            dgvSinhVien.Columns.Add(new System.Windows.Forms.DataGridViewTextBoxColumn
+            {
+                Name = "Id",
+                HeaderText = "Id",
+                DataPropertyName = "Id"
+            });
+
+            dgvSinhVien.Columns.Add(new System.Windows.Forms.DataGridViewTextBoxColumn
+            {
+                Name = "FullName",
+                HeaderText = "FullName",
+                DataPropertyName = "FullName"
+            });
+
+            dgvSinhVien.Columns.Add(new System.Windows.Forms.DataGridViewTextBoxColumn
+            {
+                Name = "Grade",
+                HeaderText = "Grade",
+                DataPropertyName = "Grade"
+            });
 
             // lblTrangThai
-            lblTrangThai.Location = new System.Drawing.Point(45, 465);
-            lblTrangThai.Name = "lblTrangThai";
-            lblTrangThai.Size = new System.Drawing.Size(690, 30);
+            lblTrangThai.AutoSize = true;
+            lblTrangThai.Location = new System.Drawing.Point(42, 495);
+            lblTrangThai.Font = new System.Drawing.Font("Arial", 11F);
+            lblTrangThai.ForeColor = System.Drawing.Color.Green;
             lblTrangThai.Text = "Sẵn sàng.";
-            lblTrangThai.ForeColor = System.Drawing.Color.DarkGreen;
 
             // Form1
-            AutoScaleDimensions = new System.Drawing.SizeF(8F, 20F);
-            AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            ClientSize = new System.Drawing.Size(800, 530);
+            AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
+            ClientSize = new System.Drawing.Size(927, 577);
+            MinimumSize = new System.Drawing.Size(943, 616);
             StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-            FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
-            MaximizeBox = false;
-            Name = "Form1";
             Text = "Quản lý sinh viên - EF Core";
+            BackColor = System.Drawing.SystemColors.Control;
 
             Controls.Add(lblTieuDe);
             Controls.Add(lblHoTen);
@@ -168,5 +191,7 @@ namespace QLSVien
             ResumeLayout(false);
             PerformLayout();
         }
+
+        #endregion
     }
 }

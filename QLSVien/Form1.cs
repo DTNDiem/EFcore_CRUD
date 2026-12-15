@@ -1,6 +1,7 @@
 
 using System;
 using System.Linq;
+using System.Threading.Tasks;
 using System.Windows.Forms;
 using Microsoft.EntityFrameworkCore;
 using QLSVien.model;
@@ -12,6 +13,14 @@ namespace QLSVien
         public Form1()
         {
             InitializeComponent();
+
+            btnThem.Click += btnThem_Click;
+            btnSua.Click += btnSua_Click;
+            btnXoa.Click += btnXoa_Click;
+            btnTaiLai.Click += btnTaiLai_Click;
+            btnLocDat.Click += btnLocDat_Click;
+            dgvSinhVien.SelectionChanged += dgvSinhVien_SelectionChanged;
+
             Load += Form1_Load;
         }
 
@@ -26,13 +35,15 @@ namespace QLSVien
             {
                 using (var db = new AppDbContext())
                 {
-                    var danhSach = await db.Students
+                    var ds = await db.Students
+                        .AsNoTracking()
                         .OrderBy(s => s.Id)
                         .ToListAsync();
 
-                    dgvSinhVien.DataSource = danhSach;
+                    dgvSinhVien.DataSource = null;
+                    dgvSinhVien.DataSource = ds;
 
-                    lblTrangThai.Text = "Đã tải " + danhSach.Count + " sinh viên.";
+                    lblTrangThai.Text = "Đã tải " + ds.Count + " sinh viên.";
                 }
             }
             catch (Exception ex)
@@ -76,19 +87,21 @@ namespace QLSVien
             {
                 using (var db = new AppDbContext())
                 {
-                    var sv = new Student
-                    {
-                        FullName = txtHoTen.Text.Trim(),
-                        Grade = double.Parse(txtDiem.Text)
-                    };
+                    Student sv = new Student();
+
+                    sv.FullName = txtHoTen.Text.Trim();
+                    sv.Grade = double.Parse(txtDiem.Text);
 
                     db.Students.Add(sv);
+
                     await db.SaveChangesAsync();
                 }
 
                 MessageBox.Show("Thêm sinh viên thành công!");
+
                 txtHoTen.Clear();
                 txtDiem.Clear();
+
                 await TaiDanhSach();
             }
             catch (Exception ex)
@@ -101,7 +114,7 @@ namespace QLSVien
         {
             if (dgvSinhVien.CurrentRow == null)
             {
-                MessageBox.Show("Vui lòng chọn sinh viên cần sửa!");
+                MessageBox.Show("Vui lòng chọn sinh viên!");
                 return;
             }
 
@@ -117,21 +130,25 @@ namespace QLSVien
                 {
                     var sv = await db.Students.FindAsync(id);
 
-                    if (sv != null)
+                    if (sv == null)
                     {
-                        sv.FullName = txtHoTen.Text.Trim();
-                        sv.Grade = double.Parse(txtDiem.Text);
-
-                        await db.SaveChangesAsync();
+                        MessageBox.Show("Không tìm thấy sinh viên!");
+                        return;
                     }
+
+                    sv.FullName = txtHoTen.Text.Trim();
+                    sv.Grade = double.Parse(txtDiem.Text);
+
+                    await db.SaveChangesAsync();
                 }
 
-                MessageBox.Show("Sửa sinh viên thành công!");
+                MessageBox.Show("Sửa thành công!");
+
                 await TaiDanhSach();
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Lỗi sửa sinh viên: " + ex.Message);
+                MessageBox.Show("Lỗi sửa: " + ex.Message);
             }
         }
 
@@ -139,20 +156,17 @@ namespace QLSVien
         {
             if (dgvSinhVien.CurrentRow == null)
             {
-                MessageBox.Show("Vui lòng chọn sinh viên cần xóa!");
+                MessageBox.Show("Vui lòng chọn sinh viên!");
                 return;
             }
 
             int id = Convert.ToInt32(
                 dgvSinhVien.CurrentRow.Cells["Id"].Value);
 
-            DialogResult kq = MessageBox.Show(
-                "Bạn có chắc chắn muốn xóa sinh viên này?",
-                "Xác nhận",
-                MessageBoxButtons.YesNo,
-                MessageBoxIcon.Question);
-
-            if (kq == DialogResult.No)
+            if (MessageBox.Show(
+                "Bạn có chắc muốn xóa sinh viên này?",
+                "Thông báo",
+                MessageBoxButtons.YesNo) != DialogResult.Yes)
                 return;
 
             try
@@ -168,14 +182,16 @@ namespace QLSVien
                     }
                 }
 
-                MessageBox.Show("Xóa sinh viên thành công!");
+                MessageBox.Show("Xóa thành công!");
+
                 txtHoTen.Clear();
                 txtDiem.Clear();
+
                 await TaiDanhSach();
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Lỗi xóa sinh viên: " + ex.Message);
+                MessageBox.Show("Lỗi xóa: " + ex.Message);
             }
         }
 
@@ -183,6 +199,7 @@ namespace QLSVien
         {
             txtHoTen.Clear();
             txtDiem.Clear();
+
             await TaiDanhSach();
         }
 
@@ -192,20 +209,22 @@ namespace QLSVien
             {
                 using (var db = new AppDbContext())
                 {
-                    var danhSach = await db.Students
+                    var ds = await db.Students
+                        .AsNoTracking()
                         .Where(s => s.Grade >= 5)
                         .OrderBy(s => s.Id)
                         .ToListAsync();
 
-                    dgvSinhVien.DataSource = danhSach;
+                    dgvSinhVien.DataSource = null;
+                    dgvSinhVien.DataSource = ds;
 
                     lblTrangThai.Text =
-                        "Có " + danhSach.Count + " sinh viên đạt.";
+                        "Có " + ds.Count + " sinh viên đạt (>=5).";
                 }
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Lỗi lọc dữ liệu: " + ex.Message);
+                MessageBox.Show("Lỗi lọc: " + ex.Message);
             }
         }
 
